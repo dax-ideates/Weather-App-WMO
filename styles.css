@@ -1,0 +1,340 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@100..1000&display=swap');
+
+.container{
+    margin:20px 70px;
+    background: linear-gradient(135deg,
+    hsl(243, 96%, 9%) 0%,
+    hsl(243, 75%, 15%) 50%,
+    hsl(235, 65%, 23%) 100%
+);
+      color:white;
+}
+.head{
+    text-align: center;
+    margin-top:60px;
+    margin-bottom: 40px;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+    font-size: 35px;
+}
+.searchbar{
+    text-align: center;
+    padding:24px;
+    margin-bottom:36px;
+    
+}
+.search{
+    border-radius:8px;
+    background-color: hsl(243, 23%, 30%);
+     border: none;
+    outline: none;
+    background-image: url('assets/images/icon-search.svg');
+background-repeat: no-repeat;
+background-position: 12px center;
+background-size: 18px;
+padding-left: 40px;
+}
+.searchbutton{
+    background-color: hsl(233, 67%, 56%);
+    font-family:'DM Sans', sans-serif;
+   color:aliceblue;
+    border-radius: 8px;
+ border: none;
+    outline: none;
+
+}
+
+form input[type="text"] {
+  width: 350px;        
+  height: 40px;
+   
+  font-size: 15px;    
+  box-sizing: border-box; 
+}
+
+form input[type="submit"]{
+    height:40px;
+    width: 70px;
+    padding: 0 8px;
+    font-size: 15px;
+}
+
+.main{
+    display:flex;
+    flex-direction:row; 
+    gap:30px;
+    justify-content: center;
+}
+.C1{
+    
+    width:765px;
+    height:635px;   
+    display:flex;
+    flex-direction: column;
+    gap:25px;
+    border-radius:15px;
+}
+.C2{
+   
+    width: 400px;
+    height:635px;
+    display:flex;
+    flex-direction: column;
+    border-radius:15px;
+    gap:20px;
+   background-color:hsl(243, 27%, 20%);
+}
+.C1R1{
+    background-image:url("assets/images/bg-today-large.svg");
+    background-size: 780px;
+    background-position: center;
+    font-family: 'DM Sans', sans-serif;
+    height:225px;
+    width:765px;
+  
+    display:flex;
+    flex-direction: row;
+    border-radius:15px;
+    align-items: center;
+    padding: 0 45px;
+    box-sizing: border-box;
+}
+.C1R1C1{
+    flex-grow: 1;
+}
+
+.maintemp{
+    font-weight: 600;
+    
+    margin-top: 0px;    
+    font-size: 90px;
+}
+.place{
+    font-size: 30px;
+    font-weight: 700;
+}
+.date{
+    
+    font-size: 15px;
+    margin-top: 10px;
+}
+.C1R2{
+    display: flex;
+    flex-direction: row;
+    gap:25px;
+  
+    height:120px;
+    border-radius:15px;
+    width: 765px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.C1R2C1{
+    width:180px;
+    height: 120px;
+   
+    display: flex;
+    flex-direction: column;
+    border-radius:15px;
+    background-color: hsl(243, 23%, 24%);
+}
+.C1R2C2{
+    width:180px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    border-radius:15px;
+    
+       background-color: hsl(243, 23%, 24%);
+}
+.C1R2C3{
+    display: flex;
+    flex-direction: column;
+    width:180px;
+    border-radius:15px;
+    height: 120px;
+    
+       background-color: hsl(243, 23%, 24%);
+}
+.C1R2C4{
+    width:180px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    border-radius:15px;
+       background-color: hsl(243, 23%, 24%);
+  
+}
+.C1R3{
+   
+    height: 50px;
+    width: 765px;
+    display: flex;
+    align-items: flex-end;
+    border-radius:15px;
+    justify-content: flex-start;    
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+}
+.C1R4{
+  gap:10px;
+
+  height: 140px;  
+  border-radius:15px;
+  display: flex;
+  flex-direction: row;
+}
+
+
+.metric-temp {
+    display: flex;
+    justify-content: space-between;
+}
+.metric-text{
+    margin-left:20px;
+    margin-top:15px;
+    color:hsl(240, 6%, 70%)
+}
+
+.sun{
+    border-radius:15px;
+    width:100px;
+   
+     background-color: hsl(243, 23%, 24%);
+     display: flex;
+     flex-direction: column;
+}
+.hilo{
+    display: flex;
+    flex-direction: row;
+    font-family: 'DM Sans', sans-serif;
+}
+.high{
+    margin-left: 10px;
+}
+.low{
+    margin-left: 40px;
+}
+.mon{
+    border-radius:15px;
+    width:100px;
+    
+     background-color: hsl(243, 23%, 24%);
+}
+.tue{
+    border-radius:15px;
+    width:100px;
+     
+     background-color: hsl(243, 23%, 24%);
+}
+
+.wed{
+    border-radius:15px;
+    width:100px;
+     
+     background-color: hsl(243, 23%, 24%);
+}
+.thu{
+    width:100px;
+    border-radius:15px;
+     
+     background-color: hsl(243, 23%, 24%);
+}
+.fri{
+    width:100px;
+    border-radius:15px;
+     
+     background-color: hsl(243, 23%, 24%);
+}
+.sat{
+    width:100px;
+    border-radius:15px;
+     
+     background-color: hsl(243, 23%, 24%);
+}
+.text {
+    text-align: center;
+     font-family: 'DM Sans', sans-serif;
+
+}
+.text.Sun{
+    margin-top: 5px;
+}
+.text.Mon{
+    margin-top: 5px;
+}
+
+.text.Tue{
+    margin-top: 5px;
+}
+
+.text.Wed{
+    margin-top: 5px;
+}
+
+.text.Thu{
+    margin-top: 5px;
+}
+
+.text.Fri{
+    margin-top: 5px;
+}
+
+.text.Sat{
+    margin-top: 5px;
+}
+.fimg img{
+    margin-top:5px;
+    margin-left:13px;
+    height:65px;
+    width: 65px;
+}
+
+.hourly{
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    margin-left: 25px;
+    color:white;
+    margin-top:20px;
+}
+.C2R1{
+    display: flex;
+    flex-direction: row;
+}
+.drop{
+    margin-left: auto;
+    margin-right:35px;
+    margin-top:22px;
+}
+
+.C2R2, .C2R3, .C2R4, .C2R5,
+.C2R6, .C2R7, .C2R8, .C2R9 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height:50px;
+    gap:10px;
+    border-radius: 15px;
+    background-color: hsl(243, 23%, 24%);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    margin-left:10px;
+    margin-right:10px;   
+}
+
+.temperature {
+    margin-left: auto;
+}
+
+.weather-icon {
+    width: 30px;
+    height:30px;
+}
+.menu{
+    background-color:hsl(243, 20%, 34%);
+    border: none;
+    outline: none;
+    color: hsl(250, 6%, 84%);
+    padding:5px;
+        font-family: 'DM Sans', sans-serif;
+}

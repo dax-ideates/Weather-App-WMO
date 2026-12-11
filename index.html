@@ -1,10 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
 
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href = "styles.css">
   
   <title>Frontend Mentor | Weather app</title>
 
@@ -14,53 +19,179 @@
     .attribution a { color: hsl(228, 45%, 44%); }
   </style>
 </head>
-<body>
+<body class="container">
+<header><img src="assets/images/logo.svg"> </header>
+<h1 class="head">How's the sky looking today?</h1>
 
-  Units
+<form class="searchbar">
+  <input type="text" id="city" name="city" placeholder="Search for a place..." class="search">
+  <input type="submit" value="Search" class="searchbutton">
+</form>
 
-  Switch to Imperial/Metric
+<div class="main">
+  <div class="C1">
+    <div class="C1R1">
+      <div class="C1R1C1">
+      <div class="place">Berlin, Germany</div>
+      <div class="date">Friday, 11 Dec, 2026</div>
+    </div>
 
-  Temperature
+    <div class="C1R1C2">
+      <img src="assets/images/icon-sunny.webp" height="130" width="130">
+    </div>
+    <div class="C1R1C3">
+      <div class="maintemp"><i>20</i></div>      
+    </div>
 
-  Celsius (°C)
-  Fahrenheit (°F)
 
-  Wind Speed
+    </div>
+<div class="C1R2">
+    <div class="C1R2C1">
+        <div class="metric-text" >Feels Like</div>
+        <div class="tempfeel" style="margin-left: 20px; margin-top:20px; font-size: 33px;">18</div>
+    </div>
 
-  km/h
-  mph
+    <div class="C1R2C2">
+        <div class="metric-text">Humidity</div>
+        <div class="humid" style="margin-left: 20px; margin-top:20px; font-size: 33px;">46%</div>      
+    </div>
 
-  Precipitation
+    <div class="C1R2C3">
+        <div class="metric-text">Wind</div>
+        <div class="windspeed" style="margin-left: 20px; margin-top:20px; font-size: 33px;">14 km/h</div>
+    </div>
 
-  Millimeters (mm)
-  Inches (in)
+    <div class="C1R2C4">
+        <div class="metric-text">Precipitation</div>
+       <div class="mm" style="margin-left: 20px; margin-top:20px; font-size: 33px;">0 mm</div>
+    </div>
+</div>
+    <div class="C1R3">Daily Forecast</div>
+<div class="C1R4">
+    <div class="sun">
+        <div class="text Sun">Sun</div>
+        <div class="fimg"> <img src="assets/images/icon-overcast.webp"> </div>
+        <div class="hilo">
+         <div class="high">20</div>
+         <div class="low">14</div>
+         </div>
+    </div>
+    <div class="mon">
+        <div class="text Mon">Mon</div>
+        <div class="fimg"> <img src="assets/images/icon-overcast.webp"> </div>
+         <div class="hilo">
+         <div class="high">20</div>
+         <div class="low">14</div>
+         </div>
+       
+    </div>
+    <div class="tue">
+        <div class="text Tue">Tue</div>
+        <div class="fimg"> <img src="assets/images/icon-overcast.webp"> </div>
+         <div class="hilo">
+         <div class="high">20</div>
+         <div class="low">14</div>
+         </div>
+    </div>
+    <div class="wed">
+        <div class="text Wed">Wed</div>
+        <div class="fimg"> <img src="assets/images/icon-overcast.webp"> </div>
+         <div class="hilo">
+         <div class="high">20</div>
+         <div class="low">14</div>
+         </div>
+    </div>
+    <div class="thu">
+        <div class="text Thu">Thu</div>
+        <div class="fimg"> <img src="assets/images/icon-overcast.webp"> </div>
+         <div class="hilo">
+         <div class="high">20</div>
+         <div class="low">14</div>
+         </div>
+    </div>
+    <div class="fri">
+        <div class="text Fri">Fri</div>
+        <div class="fimg"> <img src="assets/images/icon-overcast.webp"> </div>
+         <div class="hilo">
+         <div class="high">20</div>
+         <div class="low">14</div>
+         </div>
+    </div>
+    <div class="sat">
+        <div class="text Sat">Sat</div>
+        <div class="fimg"> <img src="assets/images/icon-overcast.webp"> </div>
+         <div class="hilo">
+         <div class="high">20</div>
+         <div class="low">14</div>
+         </div>
+    </div>
+</div>
 
-  How's the sky looking today?
+  </div>
+  <div class="C2">
+    <div class="C2R1">
+    <div class="hourly">Hourly Forecast</div>
+    <div class="drop">
+    <select id="days" name="days" class="menu">
+      <option value="Sunday">Sunday</option>
+      <option value="Monday">Monday</option>
+      <option value="Tuesday">Tuesday</option>
+      <option value="Wednesday">Wednesday</option>
+      <option value="Thursday">Thursday</option>
+      <option value="Friday">Friday</option>
+      <option value="Saturday">Saturday</option>
+    </select>
+    </div>
+    </div>
+<div class="C2R2">
+    <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
+    <span class="time" style="margin-left: 5px;">3 PM</span>
+    <span class="temperature" style="margin-right: 10px;">20°</span>
+</div>
 
-  Search for a city, e.g., New York
-  Search
+<div class="C2R3">
+    <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
+    <span class="time" style="margin-left: 5px;">3 PM</span>
+    <span class="temperature" style="margin-right: 10px;">20°</span>
+</div>
 
-  Feels like
-  <!-- Insert temperature here -->
+<div class="C2R4">
+    <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
+    <span class="time" style="margin-left: 5px;">3 PM</span>
+    <span class="temperature" style="margin-right: 10px;">20°</span>
+</div>
 
-  Humidity
-  <!-- Insert humidity here -->
+<div class="C2R5">
+    <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
+    <span class="time" style="margin-left: 5px;">3 PM</span>
+    <span class="temperature" style="margin-right: 10px;">20°</span>
+</div>
 
-  Wind
-  <!-- Insert wind here -->   
-  
-  Precipitation
-  <!-- Insert precipitation here -->
+<div class="C2R6">
+    <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
+    <span class="time" style="margin-left: 5px;">3 PM</span>
+    <span class="temperature" style="margin-right: 10px;">20°</span>
+</div>
 
-  Daily forecast
-  <!-- Insert daily forecast for the next 7 days here -->
+<div class="C2R7">
+    <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
+    <span class="time" style="margin-left: 5px;">3 PM</span>
+    <span class="temperature" style="margin-right: 10px;">20°</span>
+</div>
 
-  Hourly forecast
-  <!-- Insert hourly forecast for the selected day here -->
+<div class="C2R8">
+    <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
+    <span class="time" style="margin-left: 5px;">3 PM</span>
+    <span class="temperature" style="margin-right: 10px;">20°</span>
+</div>
 
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
+<div class="C2R9">
+    <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
+    <span class="time" style="margin-left: 5px;">3 PM</span>
+    <span class="temperature" style="margin-right: 10px;">20°</span>
+</div>
+  </div>
+</div>
+
 </body>
 </html>
