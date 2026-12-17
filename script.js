@@ -1,0 +1,151 @@
+const search=document.querySelector("form");
+const cityInput = document.querySelector("#city");
+const locationElement = document.querySelector(".place");
+const dateElement = document.querySelector(".date");
+const temp= document.querySelector(".maintemp");
+const currenticon=document.querySelector(".currentimg");
+const metricstemp=document.querySelector(".tempfeel");
+const metricshumid = document.querySelector(".humid");
+const metricsmm = document.querySelector(".mm");
+const metricswind = document.querySelector(".windspeed");
+const dailyforecast= document.querySelectorAll(".C1R4 > div");
+const hourlyselector=document.querySelector(".menu");
+const hourlyCards = document.querySelectorAll(".hourlycard");
+
+
+search.addEventListener("submit",async (event) => {
+    event.preventDefault();
+
+    const city = cityInput.value.trim();
+    console.log("User searched for:", city);
+    if (city === "") {
+       console.log("Please enter a city!");
+       return;
+    }
+    try {
+      const locationData = await getCoords(city);
+      console.log("Geocoding success:", locationData);
+      const weatherData_pack = getData(locationData.latitude, locationData.longitude, locationData.timezone);
+      const weatherData= await weatherData_pack;
+      temp.textContent = `${weatherData.current.temperature_2m}°`;
+      locationElement.textContent = `${locationData.name}, ${locationData.country}`;
+      
+      const desc_current = getEmoji(weatherData.current.weather_code);
+
+      chooseEmoji(desc_current,currenticon);
+
+      
+      //lets modify those feels like cards
+      metricstemp.textContent = weatherData.current.apparent_temperature;
+      metricshumid.textContent = weatherData.current.relative_humidity_2m;
+      metricsmm.textContent = weatherData.current.precipitation;
+      metricswind.textContent = weatherData.current.wind_speed_10m;
+
+      cityInput.value = "";
+
+      //now those daily wale cards
+      dailyforecast.forEach((dayCard, index) => {
+        const highEl = dayCard.querySelector(".high");
+        const lowEl = dayCard.querySelector(".low");
+        const iconEl = dayCard.querySelector(".fimg img");
+        const dayNameEl = dayCard.querySelector(".text");
+
+        highEl.textContent = `${Math.round(weatherData.daily.temperature_2m_max[index])}°`;
+        lowEl.textContent = `${Math.round(weatherData.daily.temperature_2m_min[index])}°`;
+        const desc_daily=getEmoji(weatherData.daily.weather_code[index])
+        chooseEmoji(desc_daily, iconEl)
+          });
+
+        
+
+
+    } catch (error) {
+      console.error("Geocoding failed:", error.message);
+      locationElement.textContent = error.message;
+    }
+   
+
+})
+
+async function getCoords(city) {
+  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
+  const response = await fetch(url);
+
+
+  if (!response.ok) {
+    throw new Error(`HTTP Error! status: ${response.status}`);
+  }
+  // Parse the JSON body into a real JavaScript object
+  const data = await response.json();
+    if (!data.results || data.results.length === 0) {
+  throw new Error(`Location "${city}" not found.`);
+    }
+    
+    const location = data.results[0];
+
+    return {
+        name: location.name,
+        country: location.country,
+        latitude: location.latitude,
+        longitude: location.longitude,
+        timezone: location.timezone
+    };
+
+
+}
+
+async function getData(latitude, longitude, timezone="auto"){
+    const params = [
+      `latitude=${latitude}`,
+      `longitude=${longitude}`,
+      `current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code,apparent_temperature`,
+      `daily=temperature_2m_max,temperature_2m_min,weather_code`,
+      `hourly=temperature_2m,weather_code`,
+      `timezone=${encodeURIComponent(timezone)}`,
+    ].join("&");
+//https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&daily=temperature_2m_max,temperature_2m_min&hourly=temperature_2m&current=precipitation,temperature_2m,relative_humidity_2m,wind_speed_10m
+
+const url = `https://api.open-meteo.com/v1/forecast?${params}`;
+
+const resp=await fetch(url)
+
+  if(!resp.ok){
+    throw new Error(`API Error ${resp.status}`)
+  }
+const actualweatherdata= await resp.json() //actualweatherdata is an obj having like 3 objs inside it, current, hourly, daily typa
+return actualweatherdata
+}
+
+function getEmoji(wc) {
+  if (wc === 0) return "sunny";
+  if (wc === 1 || wc === 2 || wc === 3) return "overcast";
+  if (wc === 45 || wc === 48) return "fog";
+  if (wc >= 51 && wc <= 67) return "drizzle";
+  if (wc >= 71 && wc <= 77) return "snow";
+  if (wc >= 80 && wc <= 82) return "rain";
+  if (wc === 95 || wc === 96 || wc === 99) return "storm";
+}
+
+function chooseEmoji(desc, nod){
+    if (desc === "sunny") {
+      nod.setAttribute("src", "assets/images/icon-sunny.webp");
+    }
+    else if (desc === "overcast") {
+      nod.setAttribute("src", "assets/images/icon-overcast.webp");
+    }
+    else if (desc === "fog") {
+      nod.setAttribute("src", "assets/images/icon-fog.webp");
+    }
+    else if (desc === "drizzle") {
+      nod.setAttribute("src", "assets/images/icon-drizzle.webp");
+    }
+    else if (desc === "snow") {
+      nod.setAttribute("src", "assets/images/icon-snow.webp");
+    }
+    else if (desc === "rain") {
+      nod.setAttribute("src", "assets/images/icon-rain.webp");
+    }
+    else if (desc === "storm") {
+      nod.setAttribute("src", "assets/images/icon-storm.webp");
+    }
+}
