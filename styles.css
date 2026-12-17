@@ -9,6 +9,15 @@
 );
       color:white;
 }
+header {
+  display: flex;
+  flex-direction: row;
+align-items: flex-start;
+justify-items: center;
+}
+
+
+
 .head{
     text-align: center;
     margin-top:60px;
@@ -17,6 +26,8 @@
     font-weight: 700;
     font-size: 35px;
 }
+
+
 .searchbar{
     text-align: center;
     padding:24px;

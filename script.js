@@ -11,6 +11,7 @@ const metricswind = document.querySelector(".windspeed");
 const dailyforecast= document.querySelectorAll(".C1R4 > div");
 const hourlyselector=document.querySelector(".menu");
 const hourlyCards = document.querySelectorAll(".hourlycard");
+let weatherData = null;
 
 
 search.addEventListener("submit",async (event) => {
@@ -26,20 +27,29 @@ search.addEventListener("submit",async (event) => {
       const locationData = await getCoords(city);
       console.log("Geocoding success:", locationData);
       const weatherData_pack = getData(locationData.latitude, locationData.longitude, locationData.timezone);
-      const weatherData= await weatherData_pack;
-      temp.textContent = `${weatherData.current.temperature_2m}°`;
+      weatherData= await weatherData_pack;
+     
+      temp.textContent = `${weatherData.current.temperature_2m}°C`;
       locationElement.textContent = `${locationData.name}, ${locationData.country}`;
       
       const desc_current = getEmoji(weatherData.current.weather_code);
+      //the thing returns date in a gay manner. we need to use the built in date commands.
+      const dateObj = new Date(weatherData.current.time);
+      dateElement.textContent = dateObj.toLocaleDateString("en-GB", {
+        weekday: "long",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
 
       chooseEmoji(desc_current,currenticon);
 
       
       //lets modify those feels like cards
-      metricstemp.textContent = weatherData.current.apparent_temperature;
-      metricshumid.textContent = weatherData.current.relative_humidity_2m;
-      metricsmm.textContent = weatherData.current.precipitation;
-      metricswind.textContent = weatherData.current.wind_speed_10m;
+      metricstemp.textContent = `${weatherData.current.apparent_temperature}°`;
+      metricshumid.textContent = `${weatherData.current.relative_humidity_2m}%`;
+      metricsmm.textContent = `${weatherData.current.precipitation} mm`;
+      metricswind.textContent = `${weatherData.current.wind_speed_10m} km/h`;
 
       cityInput.value = "";
 
@@ -54,10 +64,8 @@ search.addEventListener("submit",async (event) => {
         lowEl.textContent = `${Math.round(weatherData.daily.temperature_2m_min[index])}°`;
         const desc_daily=getEmoji(weatherData.daily.weather_code[index])
         chooseEmoji(desc_daily, iconEl)
+        updateHourly(Number(hourlyselector.value));
           });
-
-        
-
 
     } catch (error) {
       console.error("Geocoding failed:", error.message);
@@ -67,6 +75,43 @@ search.addEventListener("submit",async (event) => {
 
 })
 
+//now for hourly
+
+hourlyselector.addEventListener("change", (event) => {
+        event.preventDefault();
+        const selected_day = Number(event.target.value);
+        updateHourly(selected_day)
+});
+
+function updateHourly(selectedDay){
+  if (!weatherData) return;
+       
+      const today = new Date(weatherData.current.time).getDay();
+      const currentHour = new Date(weatherData.current.time).getHours();
+      const maxStart = weatherData.hourly.time.length - hourlyCards.length;
+      let dayIndex = (selectedDay + 7 - today) % 7;
+      const startIndex =
+        dayIndex === 0
+          ? currentHour
+          : Math.min(dayIndex * 24 + currentHour, maxStart);
+
+      hourlyCards.forEach((stuff, index) => {
+        const tmp_hourly = stuff.querySelector(".temperature");
+        const icon_hourly = stuff.querySelector(".weather-icon");
+        const time_hourly = stuff.querySelector(".time");
+        const hourDate = new Date(weatherData.hourly.time[index + startIndex]);
+        time_hourly.textContent = hourDate.toLocaleTimeString("en-US", {
+          hour: "numeric",
+        });
+        //get temp acc to the hour (0 is 00:00. your target hour is index+currenthour)
+        tmp_hourly.textContent = `${weatherData.hourly.temperature_2m[index + startIndex]}°`;
+        //emoji done below
+        const desc_hourly = getEmoji(
+          weatherData.hourly.weather_code[index + startIndex],
+        );
+        chooseEmoji(desc_hourly, icon_hourly);
+      });
+}
 async function getCoords(city) {
   const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
   const response = await fetch(url);
