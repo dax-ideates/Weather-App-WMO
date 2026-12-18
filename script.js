@@ -12,6 +12,7 @@ const dailyforecast= document.querySelectorAll(".C1R4 > div");
 const hourlyselector=document.querySelector(".menu");
 const hourlyCards = document.querySelectorAll(".hourlycard");
 let weatherData = null;
+const button = document.querySelectorAll(".menu-item");
 
 
 search.addEventListener("submit",async (event) => {
@@ -194,3 +195,64 @@ function chooseEmoji(desc, nod){
       nod.setAttribute("src", "assets/images/icon-storm.webp");
     }
 }
+
+const units = {
+  temperature: "C",
+  wind: "km/h",
+  precipitation: "mm",
+};
+
+const unitsDropdown = document.querySelector(".units-dropdown");
+const unitsTrigger = unitsDropdown.querySelector(".units-trigger");
+const unitsAction = unitsDropdown.querySelector(".menu-action"); //THIS IS SPECIAL FOR IMPERIAL/METRIC
+const unitGroups = unitsDropdown.querySelectorAll(".menu-group");
+
+const unitOptions = [
+  { key: "temperature", values: ["C", "F"] },
+  { key: "wind", values: ["km/h", "mph"] },
+  { key: "precipitation", values: ["mm", "in"] },
+];
+
+
+// //ye to foreach ke andar ata tha na bhay
+// const key = unitOptions[groupIndex].key; //object ke prperty ko access karrahe
+// const values = unitOptions[groupIndex].values;
+// units[key] = values[optionIndex];
+
+//lets check if imperial 
+ 
+function ifImperial(units){
+  return (units.temperature=='F'&& units.wind=='mph'&&units.precipitation=='in')
+}
+
+function updateMenu(){
+  if(ifImperial(units)){
+    unitsAction.textContent = "Switch to Metric";
+  }
+  else{unitsAction.textContent = "Switch to Imperial";}
+
+  const tick = document.createElement("img");
+  tick.classList.add("check-icon");
+  tick.src="assets/images/icon-checkmark.svg";
+  button.appendChild(tick);
+  const oldtick=button.querySelector(".check-icon");
+  button.removeChild(oldtick);
+}
+
+//ab agar imperial check bana hi diya hai to isi ka event bhi banadete hai
+//remember: ye event kab ka hai? jab vo button dabaya tabka. isilye if imperial hai,AUR dabaya bhi, THEN make it celsuis fas
+unitsAction.addEventListener("click", ()=>{
+  const switchTo= ifImperial(units);
+  if(switchTo){
+    units.temperature="C";
+    units.wind="km/h";
+    units.precipitation="mm";
+  }
+  else{
+    units.temperature = "F";
+    units.wind = "mph";
+    units.precipitation = "in";
+  }
+  updateMenu();
+  renderUnits();
+});

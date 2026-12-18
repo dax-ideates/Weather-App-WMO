@@ -13,10 +13,117 @@ header {
   display: flex;
   flex-direction: row;
 align-items: flex-start;
-justify-items: center;
+justify-content: space-between;
 }
 
+.units-dropdown,
+.units-dropdown * {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
 
+.units-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Kill native summary arrow + force row layout */
+.units-dropdown > summary.units-trigger {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #232136;
+  color: #f4f4f8;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.units-dropdown > summary.units-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.units-dropdown .trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* Floating panel */
+.units-dropdown > .units-menu {
+    overflow: hidden;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 230px;
+  padding: 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #1d1b30;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  z-index: 50;
+}
+
+/* Kill native button styling on every item */
+.units-dropdown .menu-action,
+.units-dropdown .menu-item {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #f4f4f8;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.units-dropdown .menu-action {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.is-selected {
+  background: #2a2742;
+}
+
+.units-dropdown .menu-action:hover,
+.units-dropdown .menu-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.units-dropdown .menu-group {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.units-dropdown .menu-label {
+  padding: 4px 12px 6px;
+  font-size: 12px;
+  color: #8c88a6;
+}
+
+.units-dropdown .icon,
+.units-dropdown .check-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.units-dropdown[open] .icon-chevron {
+  transform: rotate(180deg);
+}
 
 .head{
     text-align: center;

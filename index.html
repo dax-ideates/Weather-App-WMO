@@ -22,10 +22,52 @@
 <body class="container">
 <header>
     <div class="logo"><img src="assets/images/logo.svg"></div>
-    <details class="dropdown_units">
-    <summary class="units-trigger">Units</summary>
-    
-    </details>
+<details class="units-dropdown" open>
+  <summary class="units-trigger">
+    <span class="trigger-left">
+      <img src="assets/images/icon-units.svg" alt="" class="icon icon-gear" />
+      <span>Units</span>
+    </span>
+    <img src="assets/images/icon-dropdown.svg" alt="" class="icon icon-chevron" />
+  </summary>
+
+  <div class="units-menu">
+    <button type="button" class="menu-action">Switch to Imperial</button>
+
+    <div class="menu-group">
+      <div class="menu-label">Temperature</div>
+      <button type="button" class="menu-item is-selected">
+        <span>Celsius (°C)</span>
+        <img src="assets/images/icon-checkmark.svg" alt="" class="check-icon" />
+      </button>
+      <button type="button" class="menu-item">
+        <span>Fahrenheit (°F)</span>
+      </button>
+    </div>
+
+    <div class="menu-group">
+      <div class="menu-label">Wind Speed</div>
+      <button type="button" class="menu-item is-selected">
+        <span>km/h</span>
+        <img src="assets/images/icon-checkmark.svg" alt="" class="check-icon" />
+      </button>
+      <button type="button" class="menu-item">
+        <span>mph</span>
+      </button>
+    </div>
+
+    <div class="menu-group">
+      <div class="menu-label">Precipitation</div>
+      <button type="button" class="menu-item is-selected">
+        <span>Millimeters (mm)</span>
+        <img src="assets/images/icon-checkmark.svg" alt="" class="check-icon" />
+      </button>
+      <button type="button" class="menu-item">
+        <span>Inches (in)</span>
+      </button>
+    </div>
+  </div>
+</details>
 </header>
 <h1 class="head">How's the sky looking today?</h1>
 
