@@ -287,13 +287,14 @@ const ALLtemperatures = document.querySelectorAll(".tval");
 function updatetemp(current_unit) {
   if (current_unit === "C") {
     ALLtemperatures.forEach((element) => {
-      element.textContent = `${Math.round((parseInt(element.textContent) - 32) / 1.8)}° C`;
-    });
+      element.textContent = `${Math.round((parseInt(element.textContent) - 32) / 1.8)}°`;
+    });  temp.append(" C");
   }
   if (current_unit === "F") {
     ALLtemperatures.forEach((element) => {
-      element.textContent = `${Math.round(parseInt(element.textContent) * 1.8 + 32)}° F`;
-    });
+      element.textContent = `${Math.round(parseInt(element.textContent) * 1.8 + 32)}°`;
+     
+    }); temp.append(" F");
   }
 }
 
