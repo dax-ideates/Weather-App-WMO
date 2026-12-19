@@ -2,15 +2,15 @@ const search=document.querySelector("form");
 const cityInput = document.querySelector("#city");
 const locationElement = document.querySelector(".place");
 const dateElement = document.querySelector(".date");
-const temp= document.querySelector(".maintemp");
+const temp= document.querySelector(".maintemp"); //aaj ka temp
 const currenticon=document.querySelector(".currentimg");
-const metricstemp=document.querySelector(".tempfeel");
+const metricstemp=document.querySelector(".tempfeel"); //feels like wala temp
 const metricshumid = document.querySelector(".humid");
 const metricsmm = document.querySelector(".mm");
 const metricswind = document.querySelector(".windspeed");
-const dailyforecast= document.querySelectorAll(".C1R4 > div");
+const dailyforecast= document.querySelectorAll(".C1R4 > div"); //daily ka hi-lo iske andar
 const hourlyselector=document.querySelector(".menu");
-const hourlyCards = document.querySelectorAll(".hourlycard");
+const hourlyCards = document.querySelectorAll(".hourlycard"); //hourly ka temp iske andar
 let weatherData = null;
 const button = document.querySelectorAll(".menu-item");
 
@@ -205,7 +205,7 @@ const units = {
 const unitsDropdown = document.querySelector(".units-dropdown");
 const unitsTrigger = unitsDropdown.querySelector(".units-trigger");
 const unitsAction = unitsDropdown.querySelector(".menu-action"); //THIS IS SPECIAL FOR IMPERIAL/METRIC
-const unitGroups = unitsDropdown.querySelectorAll(".menu-group");
+const unitGroups = unitsDropdown.querySelectorAll(".menu-group"); 
 
 const unitOptions = [
   { key: "temperature", values: ["C", "F"] },
@@ -230,13 +230,6 @@ function updateMenu(){
     unitsAction.textContent = "Switch to Metric";
   }
   else{unitsAction.textContent = "Switch to Imperial";}
-
-  const tick = document.createElement("img");
-  tick.classList.add("check-icon");
-  tick.src="assets/images/icon-checkmark.svg";
-  button.appendChild(tick);
-  const oldtick=button.querySelector(".check-icon");
-  button.removeChild(oldtick);
 }
 
 //ab agar imperial check bana hi diya hai to isi ka event bhi banadete hai
@@ -254,5 +247,119 @@ unitsAction.addEventListener("click", ()=>{
     units.precipitation = "in";
   }
   updateMenu();
-  renderUnits();
+
 });
+
+//now lets make events for each guy-- i cant understand THE professional AI solution so do the obv
+const ALLtemperatures = document.querySelectorAll(".tval");
+function updateCToF() {
+  ALLtemperatures.forEach((element) => {
+    element.textContent = `${Math.round((parseInt(element.textContent) * 1.8) + 32)}°`;
+  });
+}
+
+function updateFToC(){
+  ALLtemperatures.forEach((element) => {
+    element.textContent = `${Math.round((parseInt(element.textContent)-32)/1.8)}°`;
+  });
+}
+
+
+
+unitGroups[0].addEventListener("click", (event)=>{
+  const clicked = event.target.closest(".menu-item");
+  const clickedID=clicked.dataset.unit;
+if(clickedID === units.temperature){
+  return;
+}
+else{
+  //toggle it.
+  units.temperature=clickedID;
+  //now to update the UI
+  const oldButton = unitGroups[0].querySelector(".is-selected");
+  const oldCheck = oldButton.querySelector(".check-icon");
+  oldCheck.remove();
+  //ab oldcheck wale se, vo is-selected wali class nikal ni padegi.
+  oldButton.classList.remove("is-selected");
+  clicked.classList.add("is-selected");
+  const tick = document.createElement("img");
+  tick.src = "assets/images/icon-checkmark.svg";
+  tick.classList.add("check-icon");
+  clicked.appendChild(tick);
+
+  if(clickedID==="F"){
+    updateCToF();
+  }
+  if(clickedID==="C"){
+    updateFToC();
+  }
+}
+});
+
+function updatespeed(current_unit){
+if(current_unit==="km/h"){
+
+metricswind.textContent = `${Math.round(parseInt(metricswind.textContent) * 1.609)} km/h`;
+}
+if(current_unit==="mph"){
+metricswind.textContent = `${Math.round(parseInt(metricswind.textContent) * 0.621)} mph`;
+}
+}
+unitGroups[1].addEventListener("click", (event) => {
+  const clicked = event.target.closest(".menu-item");
+  const clickedID = clicked.dataset.unit;
+  if (clickedID === units.wind) {
+    return;
+  } else {
+    //toggle it.
+    units.wind = clickedID;
+    //now to update the UI
+    const oldButton = unitGroups[1].querySelector(".is-selected");
+    const oldCheck = oldButton.querySelector(".check-icon");
+    oldCheck.remove();
+    //ab oldcheck wale se, vo is-selected wali class nikal ni padegi.
+    oldButton.classList.remove("is-selected");
+    clicked.classList.add("is-selected");
+    const tick = document.createElement("img");
+    tick.src = "assets/images/icon-checkmark.svg";
+    tick.classList.add("check-icon");
+
+    clicked.appendChild(tick);
+    updatespeed(clickedID)
+  }
+});
+
+function updateppt(current_unit){
+if (current_unit=== "mm") {
+ metricsmm.textContent = `${Math.round(parseInt(metricsmm.textContent) / 25.4)} mm`;
+}
+if (current_unit === "in") {
+ 
+    metricsmm.textContent = `${Math.round(parseInt(metricsmm.textContent) * 25.4)} in`;
+}
+
+}
+unitGroups[2].addEventListener("click", (event) => {
+  const clicked = event.target.closest(".menu-item");
+  const clickedID = clicked.dataset.unit;
+  if (clickedID === units.precipitation) {
+    return;
+  } else {
+    //toggle it.
+    units.precipitation = clickedID;
+    //now to update the UI
+    const oldButton = unitGroups[2].querySelector(".is-selected");
+    const oldCheck = oldButton.querySelector(".check-icon");
+    oldCheck.remove();
+    //ab oldcheck wale se, vo is-selected wali class nikal ni padegi.
+    oldButton.classList.remove("is-selected");
+    clicked.classList.add("is-selected");
+    const tick = document.createElement("img");
+    tick.src = "assets/images/icon-checkmark.svg";
+    tick.classList.add("check-icon");
+
+    clicked.appendChild(tick);
+    updateppt(clickedID);
+  }
+});
+

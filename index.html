@@ -36,33 +36,33 @@
 
     <div class="menu-group">
       <div class="menu-label">Temperature</div>
-      <button type="button" class="menu-item is-selected">
+      <button type="button" class="menu-item is-selected" data-unit="C">
         <span>Celsius (°C)</span>
         <img src="assets/images/icon-checkmark.svg" alt="" class="check-icon" />
       </button>
-      <button type="button" class="menu-item">
+      <button type="button" class="menu-item" data-unit="F">
         <span>Fahrenheit (°F)</span>
       </button>
     </div>
 
     <div class="menu-group">
       <div class="menu-label">Wind Speed</div>
-      <button type="button" class="menu-item is-selected">
+      <button type="button" class="menu-item is-selected" data-unit="km/h">
         <span>km/h</span>
         <img src="assets/images/icon-checkmark.svg" alt="" class="check-icon" />
       </button>
-      <button type="button" class="menu-item">
+      <button type="button" class="menu-item" data-unit="mph">
         <span>mph</span>
       </button>
     </div>
 
     <div class="menu-group">
       <div class="menu-label">Precipitation</div>
-      <button type="button" class="menu-item is-selected">
+      <button type="button" class="menu-item is-selected" data-unit="mm">
         <span>Millimeters (mm)</span>
         <img src="assets/images/icon-checkmark.svg" alt="" class="check-icon" />
       </button>
-      <button type="button" class="menu-item">
+      <button type="button" class="menu-item" data-unit="in">
         <span>Inches (in)</span>
       </button>
     </div>
@@ -89,7 +89,7 @@
       <img src="assets/images/icon-sunny.webp" height="130" width="130" class="currentimg">
     </div>
     <div class="C1R1C3">
-      <div class="maintemp"><i>20</i></div>      
+      <div class="maintemp tval"><i>20</i></div>      
     </div>
 
 
@@ -97,7 +97,7 @@
 <div class="C1R2">
     <div class="C1R2C1">
         <div class="metric-text" >Feels Like</div>
-        <div class="tempfeel" style="margin-left: 20px; margin-top:20px; font-size: 33px;">18</div>
+        <div class="tempfeel tval" style="margin-left: 20px; margin-top:20px; font-size: 33px;">18</div>
     </div>
 
     <div class="C1R2C2">
@@ -121,16 +121,16 @@
         <div class="text Sun">Sun</div>
         <div class="fimg"> <img src="assets/images/icon-overcast.webp"> </div>
         <div class="hilo">
-         <div class="high">20</div>
-         <div class="low">14</div>
+         <div class="high tval">20</div>
+         <div class="low tval">14</div>
          </div>
     </div>
     <div class="mon">
         <div class="text Mon">Mon</div>
         <div class="fimg"> <img src="assets/images/icon-overcast.webp"> </div>
          <div class="hilo">
-         <div class="high">20</div>
-         <div class="low">14</div>
+         <div class="high tval">20</div>
+         <div class="low tval">14</div>
          </div>
        
     </div>
@@ -138,40 +138,40 @@
         <div class="text Tue">Tue</div>
         <div class="fimg"> <img src="assets/images/icon-overcast.webp"> </div>
          <div class="hilo">
-         <div class="high">20</div>
-         <div class="low">14</div>
+         <div class="high tval">20</div>
+         <div class="low tval">14</div>
          </div>
     </div>
     <div class="wed">
         <div class="text Wed">Wed</div>
         <div class="fimg"> <img src="assets/images/icon-overcast.webp"> </div>
          <div class="hilo">
-         <div class="high">20</div>
-         <div class="low">14</div>
+         <div class="high tval">20</div>
+         <div class="low tval">14</div>
          </div>
     </div>
     <div class="thu">
         <div class="text Thu">Thu</div>
         <div class="fimg"> <img src="assets/images/icon-overcast.webp"> </div>
          <div class="hilo">
-         <div class="high">20</div>
-         <div class="low">14</div>
+         <div class="high tval">20</div>
+         <div class="low tval">14</div>
          </div>
     </div>
     <div class="fri">
         <div class="text Fri">Fri</div>
         <div class="fimg"> <img src="assets/images/icon-overcast.webp"> </div>
          <div class="hilo">
-         <div class="high">20</div>
-         <div class="low">14</div>
+         <div class="high tval">20</div>
+         <div class="low tval">14</div>
          </div>
     </div>
     <div class="sat">
         <div class="text Sat">Sat</div>
         <div class="fimg"> <img src="assets/images/icon-overcast.webp"> </div>
          <div class="hilo">
-         <div class="high">20</div>
-         <div class="low">14</div>
+         <div class="high tval">20</div>
+         <div class="low tval">14</div>
          </div>
     </div>
 </div>
@@ -196,49 +196,49 @@
 <div class="C2R2 hourlycard">
     <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
     <span class="time" style="margin-left: 5px;">3 PM</span>
-    <span class="temperature" style="margin-right: 10px;">20°</span>
+    <span class="temperature tval" style="margin-right: 10px;">20°</span>
 </div>
 
 <div class="C2R3 hourlycard">
     <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
     <span class="time" style="margin-left: 5px;">3 PM</span>
-    <span class="temperature" style="margin-right: 10px;">20°</span>
+    <span class="temperature tval" style="margin-right: 10px;">20°</span>
 </div>
 
 <div class="C2R4 hourlycard">
     <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
     <span class="time" style="margin-left: 5px;">3 PM</span>
-    <span class="temperature" style="margin-right: 10px;">20°</span>
+    <span class="temperature tval" style="margin-right: 10px;">20°</span>
 </div>
 
 <div class="C2R5 hourlycard">
     <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
     <span class="time" style="margin-left: 5px;">3 PM</span>
-    <span class="temperature" style="margin-right: 10px;">20°</span>
+    <span class="temperature tval" style="margin-right: 10px;">20°</span>
 </div>
 
 <div class="C2R6 hourlycard">
     <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
     <span class="time" style="margin-left: 5px;">3 PM</span>
-    <span class="temperature" style="margin-right: 10px;">20°</span>
+    <span class="temperature tval" style="margin-right: 10px;">20°</span>
 </div>
 
 <div class="C2R7 hourlycard">
     <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
     <span class="time" style="margin-left: 5px;">3 PM</span>
-    <span class="temperature" style="margin-right: 10px;">20°</span>
+    <span class="temperature tval" style="margin-right: 10px;">20°</span>
 </div>
 
 <div class="C2R8 hourlycard">
     <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
     <span class="time" style="margin-left: 5px;">3 PM</span>
-    <span class="temperature" style="margin-right: 10px;">20°</span>
+    <span class="temperature tval" style="margin-right: 10px;">20°</span>
 </div>
 
 <div class="C2R9 hourlycard">
     <img class="weather-icon" src="assets/images/icon-drizzle.webp" alt="Cloudy" style="margin-left: 5px;">
     <span class="time" style="margin-left: 5px;">3 PM</span>
-    <span class="temperature" style="margin-right: 10px;">20°</span>
+    <span class="temperature tval" style="margin-right: 10px;">20°</span>
 </div>
   </div>
 </div>
