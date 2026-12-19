@@ -34,6 +34,77 @@ if(state==="error"){
 }
 }
 
+async function loadWeather(city){
+  lastcity = city;
+  try {
+  const locationData = await getCoords(city);
+  console.log("Geocoding success:", locationData);
+  const weatherData_pack = getData(
+    locationData.latitude,
+    locationData.longitude,
+    locationData.timezone,
+  );
+  weatherData = await weatherData_pack;
+
+  locationElement.textContent = `${locationData.name}, ${locationData.country}`;
+
+  const desc_current = getEmoji(weatherData.current.weather_code);
+  //the thing returns date in a gay manner. we need to use the built in date commands.
+  const dateObj = new Date(weatherData.current.time);
+  dateElement.textContent = dateObj.toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
+  chooseEmoji(desc_current, currenticon);
+  //all the temps together to check
+  if (units.temperature === "C") {
+    temp.textContent = `${weatherData.current.temperature_2m}°C`;
+    metricstemp.textContent = `${weatherData.current.apparent_temperature}°`;
+  }
+
+  if (units.temperature === "F") {
+    temp.textContent = `${Math.round(weatherData.current.temperature_2m * 1.8 + 32)}°F`;
+    metricstemp.textContent = `${Math.round(weatherData.current.apparent_temperature * 1.8 + 32)}°`;
+  }
+
+  metricshumid.textContent = `${weatherData.current.relative_humidity_2m}%`;
+  metricsmm.textContent = `${weatherData.current.precipitation} mm`;
+  metricswind.textContent = `${weatherData.current.wind_speed_10m} km/h`;
+
+  cityInput.value = "";
+
+  //now those daily wale cards
+  dailyforecast.forEach((dayCard, index) => {
+    const highEl = dayCard.querySelector(".high");
+    const lowEl = dayCard.querySelector(".low");
+    const iconEl = dayCard.querySelector(".fimg img");
+    const dayNameEl = dayCard.querySelector(".text");
+    if (units.temperature === "C") {
+      highEl.textContent = `${Math.round(weatherData.daily.temperature_2m_max[index])}°`;
+      lowEl.textContent = `${Math.round(weatherData.daily.temperature_2m_min[index])}°`;
+    }
+    if (units.temperature === "F") {
+      highEl.textContent = `${Math.round(weatherData.daily.temperature_2m_max[index] * 1.8 + 32)}°`;
+      lowEl.textContent = `${Math.round(weatherData.daily.temperature_2m_min[index] * 1.8 + 32)}°`;
+    }
+    const desc_daily = getEmoji(weatherData.daily.weather_code[index]);
+    chooseEmoji(desc_daily, iconEl);
+    updateHourly(Number(hourlyselector.value));
+  });
+  setScreen("ready");
+
+} catch (error) {
+  console.error("Geocoding failed:", error.message);
+  if (error.type === "empty") {
+    setScreen("empty");
+  } else {
+    setScreen("error");
+  }
+}
+   }
 
 search.addEventListener("submit",async (event) => {
     event.preventDefault();
@@ -41,73 +112,19 @@ search.addEventListener("submit",async (event) => {
     const city = cityInput.value.trim();
     console.log("User searched for:", city);
     if (city === "") {
-       console.log("Please enter a city!");
+       alert("Please enter a city!");
        return;
     }
-    try {
-      const locationData = await getCoords(city);
-      console.log("Geocoding success:", locationData);
-      const weatherData_pack = getData(locationData.latitude, locationData.longitude, locationData.timezone);
-      weatherData= await weatherData_pack;
-     
-      
-      locationElement.textContent = `${locationData.name}, ${locationData.country}`;
-      
-      const desc_current = getEmoji(weatherData.current.weather_code);
-      //the thing returns date in a gay manner. we need to use the built in date commands.
-      const dateObj = new Date(weatherData.current.time);
-      dateElement.textContent = dateObj.toLocaleDateString("en-GB", {
-        weekday: "long",
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      });
-
-      chooseEmoji(desc_current,currenticon);
-      //all the temps together to check
-      if(units.temperature==="C"){
-      temp.textContent = `${weatherData.current.temperature_2m}°C`;
-      metricstemp.textContent = `${weatherData.current.apparent_temperature}°`;}
-
-      if(units.temperature==="F"){
-      temp.textContent = `${Math.round(((weatherData.current.temperature_2m)*1.8)+32)}°F`;
-      metricstemp.textContent = `${Math.round(((weatherData.current.apparent_temperature)*1.8)+32)}°`;
-      }
-
-
-
-      metricshumid.textContent = `${weatherData.current.relative_humidity_2m}%`;
-      metricsmm.textContent = `${weatherData.current.precipitation} mm`;
-      metricswind.textContent = `${weatherData.current.wind_speed_10m} km/h`;
-
-      cityInput.value = "";
-
-      //now those daily wale cards
-      dailyforecast.forEach((dayCard, index) => {
-        const highEl = dayCard.querySelector(".high");
-        const lowEl = dayCard.querySelector(".low");
-        const iconEl = dayCard.querySelector(".fimg img");
-        const dayNameEl = dayCard.querySelector(".text");
-        if(units.temperature==="C"){
-        highEl.textContent = `${Math.round(weatherData.daily.temperature_2m_max[index])}°`;
-        lowEl.textContent = `${Math.round(weatherData.daily.temperature_2m_min[index])}°`;}
-        if(units.temperature==="F"){
-        highEl.textContent = `${Math.round((weatherData.daily.temperature_2m_max[index]*1.8)+32)}°`;
-        lowEl.textContent = `${Math.round((weatherData.daily.temperature_2m_min[index]*1.8)+32)}°`;
-        }
-        const desc_daily=getEmoji(weatherData.daily.weather_code[index])
-        chooseEmoji(desc_daily, iconEl)
-        updateHourly(Number(hourlyselector.value));
-          });
-
-    } catch (error) {
-      console.error("Geocoding failed:", error.message);
-      if(error.type==="empty"){setScreen("empty")}
-      else{setScreen("error")}
-    }
-   
+    loadWeather(city)
 
 })
+
+retryBtn.addEventListener("click", ()=>{
+loadWeather(lastcity);
+})
+
+homeBtn.addEventListener("click", ()=>{setScreen("ready"); cityInput.value = "";})
+
 const search_button=document.querySelector(".searchbutton")
 search_button.addEventListener("mouseover", ()=>{
   search_button.style.backgroundColor = "hsl(248, 70%, 36%)";

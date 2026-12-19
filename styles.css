@@ -140,11 +140,43 @@ justify-content: space-between;
 .screen[data-state="error"] .main,
 .screen[data-state="error"] .status-empty { display: none; }
 
+.status-empty{
+    text-align: center;
+    font-size: 30px;
+    font-family: 'DM Sans', sans-serif;
+}
+.status-error{
+    text-align: center;
+      font-size: 30px;
+    font-family: 'DM Sans', sans-serif;
+
+}
+.home-btn{
+    border-radius: 8px;
+        background-color:  hsl(233, 67%, 56%);
+     border: none;
+    outline: none;
+font-family:'DM Sans', sans-serif;
+height:30px;
+width: 60px;
+    color:white;
+}
+
 .searchbar{
     text-align: center;
     padding:24px;
     margin-bottom:36px;
     
+}
+.retry-btn{
+       border-radius: 8px;
+        background-color:  hsl(233, 67%, 56%);
+     border: none;
+    outline: none;
+font-family:'DM Sans', sans-serif;
+height:30px;
+width: 80px;
+    color:white;
 }
 .search{
     border-radius:8px;
@@ -460,4 +492,232 @@ form input[type="submit"]{
     color: hsl(250, 6%, 84%);
     padding:5px;
         font-family: 'DM Sans', sans-serif;
+}
+
+/* ========== MOBILE RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .container {
+    margin: 16px;
+  }
+
+  /* Header: compact logo & Units dropdown on one row */
+  header {
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo img {
+    width: 145px;
+    height: auto;
+    display: block;
+  }
+
+  .units-dropdown > summary.units-trigger {
+    padding: 8px 12px;
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .units-dropdown > .units-menu {
+    max-width: calc(100vw - 32px);
+  }
+
+  /* Main heading */
+  .head {
+    font-size: 40px;
+    line-height: 1.15;
+    margin-top: 32px;
+    margin-bottom: 24px;
+  }
+
+  /* Search bar: stack input and button full width */
+  .searchbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    margin-bottom: 28px;
+  }
+
+  form input[type="text"],
+  form input[type="submit"] {
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
+  }
+
+  /* Stack main left/right sections vertically */
+  .main {
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .C1,
+  .C2 {
+    width: 100%;
+    height: auto;
+  }
+
+  .C1 {
+    gap: 18px;
+  }
+
+  /* Today's weather hero card: city/date on top, icon + temp below */
+  .C1R1 {
+    width: 100%;
+    height: auto;
+    min-height: 250px;
+    padding: 32px 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: 16px 24px;
+    background-size: cover;
+    /* Optional: if you have the mobile SVG in assets/images/, uncomment below:
+    background-image: url("assets/images/bg-today-small.svg"); */
+  }
+
+  .C1R1C1 {
+    width: 100%;
+    flex-grow: 0;
+    text-align: center;
+  }
+
+  .place {
+    font-size: 26px;
+  }
+
+  .date {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  .currentimg {
+    width: 100px;
+    height: 100px;
+    display: block;
+  }
+
+  .maintemp {
+    font-size: 72px;
+    font-style: italic;
+    margin: 0;
+  }
+
+  /* Metrics: 2x2 grid */
+  .C1R2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+    height: auto;
+  }
+
+  .C1R2C1,
+  .C1R2C2,
+  .C1R2C3,
+  .C1R2C4 {
+    width: 100%;
+    height: auto;
+    min-height: 104px;
+    padding: 16px;
+    justify-content: space-between;
+    box-sizing: border-box;
+  }
+
+  .metric-text {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+  }
+
+  /* !important overrides the inline style="" attributes in index.html */
+  .C1R2 .tempfeel,
+  .C1R2 .humid,
+  .C1R2 .windspeed,
+  .C1R2 .mm {
+    margin: 0 !important;
+    font-size: 28px !important;
+  }
+
+  /* Daily forecast title */
+  .C1R3 {
+    width: 100%;
+    height: auto;
+    margin-top: 6px;
+    font-size: 18px;
+  }
+
+  /* Daily forecast cards: 3 per row */
+  .C1R4 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+    height: auto;
+  }
+
+  .C1R4 > div {
+    width: 100%;
+    height: auto;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+  }
+
+  .fimg img {
+    margin: 0;
+    width: 52px;
+    height: 52px;
+    display: block;
+  }
+
+  .hilo {
+    width: 100%;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+
+  .high,
+  .low {
+    margin-left: 0;
+  }
+
+  /* Hourly forecast panel */
+  .C2 {
+    padding: 18px 14px;
+    gap: 12px;
+    box-sizing: border-box;
+  }
+
+  .C2R1 {
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .hourly {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .drop {
+    margin: 0;
+  }
+
+  .menu {
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  .C2 .hourlycard {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0 12px;
+    height: 54px;
+    border-radius: 10px;
+  }
 }
