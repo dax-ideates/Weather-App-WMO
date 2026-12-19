@@ -22,7 +22,7 @@
 <body class="container">
 <header>
     <div class="logo"><img src="assets/images/logo.svg"></div>
-<details class="units-dropdown" open>
+<details class="units-dropdown">
   <summary class="units-trigger">
     <span class="trigger-left">
       <img src="assets/images/icon-units.svg" alt="" class="icon icon-gear" />
@@ -32,7 +32,6 @@
   </summary>
 
   <div class="units-menu">
-    <button type="button" class="menu-action">Switch to Imperial</button>
 
     <div class="menu-group">
       <div class="menu-label">Temperature</div>
@@ -76,8 +75,14 @@
   <input type="submit" value="Search" class="searchbutton">
 </form>
 
-
-<div class="main">
+<div class="screen" data-state="ready">
+  <div class="status-box status-empty">No search result found!</div>
+  <div class="status-box status-error">
+    <p class="error-msg">Something went wrong.</p>
+    <button type="button" class="retry-btn">Try again</button>
+    <button type="button" class="home-btn">Home</button>
+  </div>
+  <div class="main">
   <div class="C1">
     <div class="C1R1">
       <div class="C1R1C1">
@@ -89,7 +94,7 @@
       <img src="assets/images/icon-sunny.webp" height="130" width="130" class="currentimg">
     </div>
     <div class="C1R1C3">
-      <div class="maintemp tval"><i>20</i></div>      
+      <div class="maintemp tval">20</div>      
     </div>
 
 
@@ -242,6 +247,9 @@
 </div>
   </div>
 </div>
+
+</div>
+
 
 </body>
 </html>

@@ -134,6 +134,11 @@ justify-content: space-between;
     font-size: 35px;
 }
 
+.screen[data-state="ready"] .status-box { display: none; }
+.screen[data-state="empty"] .main,
+.screen[data-state="empty"] .status-error { display: none; }
+.screen[data-state="error"] .main,
+.screen[data-state="error"] .status-empty { display: none; }
 
 .searchbar{
     text-align: center;
@@ -331,7 +336,7 @@ form input[type="submit"]{
     margin-left: 10px;
 }
 .low{
-    margin-left: 40px;
+    margin-left: 32px;
 }
 .mon{
     border-radius:15px;

@@ -13,6 +13,26 @@ const hourlyselector=document.querySelector(".menu");
 const hourlyCards = document.querySelectorAll(".hourlycard"); //hourly ka temp iske andar
 let weatherData = null;
 const button = document.querySelectorAll(".menu-item");
+const units = {
+  temperature: "C",
+  wind: "km/h",
+  precipitation: "mm",
+};
+//lets write the screen changing logic
+const screen = document.querySelector(".screen");
+const emptyState = document.querySelector(".status-empty");
+const errorState = document.querySelector(".status-error");
+const errorMsg = document.querySelector(".error-msg");
+const retryBtn = document.querySelector(".retry-btn");
+const homeBtn = document.querySelector(".home-btn");
+let lastcity="Berlin";
+
+function setScreen(state, message="Smth went wrong lah"){ //state can be "ready","empty","error" (the possible values of data set)
+screen.dataset.state=state;
+if(state==="error"){
+  errorMsg.textContent=message;
+}
+}
 
 
 search.addEventListener("submit",async (event) => {
@@ -30,7 +50,7 @@ search.addEventListener("submit",async (event) => {
       const weatherData_pack = getData(locationData.latitude, locationData.longitude, locationData.timezone);
       weatherData= await weatherData_pack;
      
-      temp.textContent = `${weatherData.current.temperature_2m}°C`;
+      
       locationElement.textContent = `${locationData.name}, ${locationData.country}`;
       
       const desc_current = getEmoji(weatherData.current.weather_code);
@@ -44,10 +64,18 @@ search.addEventListener("submit",async (event) => {
       });
 
       chooseEmoji(desc_current,currenticon);
+      //all the temps together to check
+      if(units.temperature==="C"){
+      temp.textContent = `${weatherData.current.temperature_2m}°C`;
+      metricstemp.textContent = `${weatherData.current.apparent_temperature}°`;}
 
-      
-      //lets modify those feels like cards
-      metricstemp.textContent = `${weatherData.current.apparent_temperature}°`;
+      if(units.temperature==="F"){
+      temp.textContent = `${Math.round(((weatherData.current.temperature_2m)*1.8)+32)}°F`;
+      metricstemp.textContent = `${Math.round(((weatherData.current.apparent_temperature)*1.8)+32)}°`;
+      }
+
+
+
       metricshumid.textContent = `${weatherData.current.relative_humidity_2m}%`;
       metricsmm.textContent = `${weatherData.current.precipitation} mm`;
       metricswind.textContent = `${weatherData.current.wind_speed_10m} km/h`;
@@ -60,9 +88,13 @@ search.addEventListener("submit",async (event) => {
         const lowEl = dayCard.querySelector(".low");
         const iconEl = dayCard.querySelector(".fimg img");
         const dayNameEl = dayCard.querySelector(".text");
-
+        if(units.temperature==="C"){
         highEl.textContent = `${Math.round(weatherData.daily.temperature_2m_max[index])}°`;
-        lowEl.textContent = `${Math.round(weatherData.daily.temperature_2m_min[index])}°`;
+        lowEl.textContent = `${Math.round(weatherData.daily.temperature_2m_min[index])}°`;}
+        if(units.temperature==="F"){
+        highEl.textContent = `${Math.round((weatherData.daily.temperature_2m_max[index]*1.8)+32)}°`;
+        lowEl.textContent = `${Math.round((weatherData.daily.temperature_2m_min[index]*1.8)+32)}°`;
+        }
         const desc_daily=getEmoji(weatherData.daily.weather_code[index])
         chooseEmoji(desc_daily, iconEl)
         updateHourly(Number(hourlyselector.value));
@@ -70,18 +102,25 @@ search.addEventListener("submit",async (event) => {
 
     } catch (error) {
       console.error("Geocoding failed:", error.message);
-      locationElement.textContent = error.message;
+      if(error.type==="empty"){setScreen("empty")}
+      else{setScreen("error")}
     }
    
 
 })
-
+const search_button=document.querySelector(".searchbutton")
+search_button.addEventListener("mouseover", ()=>{
+  search_button.style.backgroundColor = "hsl(248, 70%, 36%)";
+})
+search_button.addEventListener("mouseleave", () => {
+  search_button.style.backgroundColor = "hsl(233, 67%, 56%)";
+});
 //now for hourly
 
 hourlyselector.addEventListener("change", (event) => {
         event.preventDefault();
         const selected_day = Number(event.target.value);
-        updateHourly(selected_day)
+        updateHourly(selected_day);
 });
 
 function updateHourly(selectedDay){
@@ -105,13 +144,25 @@ function updateHourly(selectedDay){
           hour: "numeric",
         });
         //get temp acc to the hour (0 is 00:00. your target hour is index+currenthour)
-        tmp_hourly.textContent = `${weatherData.hourly.temperature_2m[index + startIndex]}°`;
+        if(units.temperature==="C"){
+        tmp_hourly.textContent = `${weatherData.hourly.temperature_2m[index + startIndex]}°`;}
+        //apparently this temp is in C. i want to show this only if units temperature===C.
+        if(units.temperature==="F"){
+          tmp_hourly.textContent=`${Math.round((weatherData.hourly.temperature_2m[index + startIndex])*1.8+32)}°`;
+        }
         //emoji done below
         const desc_hourly = getEmoji(
           weatherData.hourly.weather_code[index + startIndex],
         );
         chooseEmoji(desc_hourly, icon_hourly);
       });
+}
+const err = new Error();
+err.type = "empty";
+
+err = {
+  message: 'Location not found.',
+  type:    "empty"
 }
 async function getCoords(city) {
   const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
@@ -124,7 +175,7 @@ async function getCoords(city) {
   // Parse the JSON body into a real JavaScript object
   const data = await response.json();
     if (!data.results || data.results.length === 0) {
-  throw new Error(`Location "${city}" not found.`);
+  throw err;
     }
     
     const location = data.results[0];
@@ -196,11 +247,7 @@ function chooseEmoji(desc, nod){
     }
 }
 
-const units = {
-  temperature: "C",
-  wind: "km/h",
-  precipitation: "mm",
-};
+
 
 const unitsDropdown = document.querySelector(".units-dropdown");
 const unitsTrigger = unitsDropdown.querySelector(".units-trigger");
@@ -219,55 +266,29 @@ const unitOptions = [
 // const values = unitOptions[groupIndex].values;
 // units[key] = values[optionIndex];
 
-//lets check if imperial 
+
  
-function ifImperial(units){
-  return (units.temperature=='F'&& units.wind=='mph'&&units.precipitation=='in')
-}
-
-function updateMenu(){
-  if(ifImperial(units)){
-    unitsAction.textContent = "Switch to Metric";
-  }
-  else{unitsAction.textContent = "Switch to Imperial";}
-}
-
-//ab agar imperial check bana hi diya hai to isi ka event bhi banadete hai
-//remember: ye event kab ka hai? jab vo button dabaya tabka. isilye if imperial hai,AUR dabaya bhi, THEN make it celsuis fas
-unitsAction.addEventListener("click", ()=>{
-  const switchTo= ifImperial(units);
-  if(switchTo){
-    units.temperature="C";
-    units.wind="km/h";
-    units.precipitation="mm";
-  }
-  else{
-    units.temperature = "F";
-    units.wind = "mph";
-    units.precipitation = "in";
-  }
-  updateMenu();
-
-});
 
 //now lets make events for each guy-- i cant understand THE professional AI solution so do the obv
 const ALLtemperatures = document.querySelectorAll(".tval");
-function updateCToF() {
-  ALLtemperatures.forEach((element) => {
-    element.textContent = `${Math.round((parseInt(element.textContent) * 1.8) + 32)}°`;
+
+function updatetemp(current_unit){
+  if(current_unit==="C"){
+     ALLtemperatures.forEach((element) => {
+      element.textContent = `${Math.round((parseInt(element.textContent) - 32) / 1.8)}°`;
+    });
+  }
+  if(current_unit==="F"){
+    ALLtemperatures.forEach((element) => {
+    
+    element.textContent = `${Math.round(parseInt(element.textContent) * 1.8 + 32)}°`;
   });
+  }
 }
-
-function updateFToC(){
-  ALLtemperatures.forEach((element) => {
-    element.textContent = `${Math.round((parseInt(element.textContent)-32)/1.8)}°`;
-  });
-}
-
-
 
 unitGroups[0].addEventListener("click", (event)=>{
   const clicked = event.target.closest(".menu-item");
+  if(!clicked){return;}
   const clickedID=clicked.dataset.unit;
 if(clickedID === units.temperature){
   return;
@@ -286,13 +307,7 @@ else{
   tick.src = "assets/images/icon-checkmark.svg";
   tick.classList.add("check-icon");
   clicked.appendChild(tick);
-
-  if(clickedID==="F"){
-    updateCToF();
-  }
-  if(clickedID==="C"){
-    updateFToC();
-  }
+updatetemp(clickedID);
 }
 });
 
@@ -307,6 +322,9 @@ metricswind.textContent = `${Math.round(parseInt(metricswind.textContent) * 0.62
 }
 unitGroups[1].addEventListener("click", (event) => {
   const clicked = event.target.closest(".menu-item");
+    if (!clicked) {
+      return;
+    }
   const clickedID = clicked.dataset.unit;
   if (clickedID === units.wind) {
     return;
@@ -341,6 +359,9 @@ if (current_unit === "in") {
 }
 unitGroups[2].addEventListener("click", (event) => {
   const clicked = event.target.closest(".menu-item");
+    if (!clicked) {
+      return;
+    }
   const clickedID = clicked.dataset.unit;
   if (clickedID === units.precipitation) {
     return;
